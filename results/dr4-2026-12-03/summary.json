@@ -1,0 +1,98 @@
+{
+ "contract": "mv2-compete-result-v1",
+ "name": "gaia-lensing-dr4-v2",
+ "id": "c4b84c70dc60",
+ "field": "near-misses",
+ "run": "20261203T161810Z-near-misses",
+ "kind": "compete",
+ "status": "ok",
+ "reason": "",
+ "host": "dell",
+ "image": "python:3.12",
+ "started_at": "2026-12-03T17:28:39.462968+00:00",
+ "finished_at": "2026-12-03T18:06:56.735095+00:00",
+ "duration_seconds": 2297,
+ "limits": {
+  "cpu": 1.0,
+  "memory_gb": 1.0,
+  "timeout_minutes": 600.0
+ },
+ "peak_memory_gb": 0.02,
+ "network": {
+  "setup": true,
+  "run": true
+ },
+ "steps": [
+  {
+   "step": "setup-01-git",
+   "cmd": "git clone --depth 1 https://github.com/munimtechnologies/gaia-lensing-dr4 /tmp/l",
+   "exit": 0,
+   "seconds": 1
+  },
+  {
+   "step": "setup-02-git",
+   "cmd": "git clone --depth 1 https://github.com/munimtechnologies/gj3512-giants-dr4 /tmp/g",
+   "exit": 0,
+   "seconds": 1
+  },
+  {
+   "step": "setup-03-python",
+   "cmd": "python -c \"import os,shutil; [shutil.copy2(os.path.join('/tmp/l', f), '/work/' + f) for f in os.listdir('/tmp/l') if f.endswith(('.py', '.txt', '.md'))]; shutil.copy2('/tmp/g/io_gaia.py', '/work/io_gaia.py'); shutil.copytree('/tmp/g/gaiaorb', '/work/gaiaorb', dirs_exist_ok=True)\"",
+   "exit": 0,
+   "seconds": 0
+  },
+  {
+   "step": "setup-04-pip",
+   "cmd": "pip install -r /work/requirements.txt",
+   "exit": 0,
+   "seconds": 19
+  },
+  {
+   "step": "run-01-python",
+   "cmd": "python -m unittest -v test_lensfit",
+   "exit": 0,
+   "seconds": 2
+  },
+  {
+   "step": "run-02-python",
+   "cmd": "python patch_lens_tap.py lens_job.py",
+   "exit": 0,
+   "seconds": 0
+  },
+  {
+   "step": "run-03-python",
+   "cmd": "python lens_job.py --data-dir /data --out-dir /out",
+   "exit": 0,
+   "seconds": 2144
+  }
+ ],
+ "out_files": [
+  "events.csv",
+  "points/event_01.csv",
+  "points/event_02.csv",
+  "points/event_04.csv",
+  "points/event_13.csv",
+  "points/event_14.csv",
+  "points/event_16.csv",
+  "points/event_17.csv",
+  "points/event_18.csv",
+  "points/event_23.csv",
+  "points/event_24.csv",
+  "points/event_25.csv",
+  "points/event_34.csv",
+  "points/event_36.csv",
+  "points/event_37.csv",
+  "points/event_39.csv",
+  "results.json"
+ ],
+ "out_files_total": 17,
+ "out_skipped": [],
+ "upload_skipped": [],
+ "summary_tail": "[run-03-python stdout] MATCH \n[ 1505.4s] event 31 HD 2404: ID_MISMATCH \n[ 1516.4s] event 32 LP 350-66: ID_MISMATCH \n[ 1527.7s] event 33 HD 110833: ID_MISMATCH \n[ 1551.1s] DataLink retry 1 4116840536790875904: Remote end closed connection without response\n[ 1574.1s] DataLink retry 2 4116840536790875904: Remote end closed connection without response\n[ 1667.8s] event 34 L 702-43: NOT_DETECTED M = 0.766 +- 0.976\n[ 1682.7s] event 35 G 251-35: ID_MISMATCH \n[ 1703.2s] DataLink retry 1 546488928619704320: Remote end closed connection without response\n[ 1779.3s] event 36 G 245-47A: DEFLECTION_DETECTED M = 25.173 +- 6.770\n[ 1804.3s] DataLink retry 1 5332606350796955904: Remote end closed connection without response\n[ 1881.5s] event 37 LAWD 37: NEGATIVE_DEFLECTION M = -9.610 +- 2.430\n[ 1907.7s] event 38 LSPM J2129+4720: ID_MISMATCH \n[ 2007.4s] event 39 : NOT_DETECTED M = -28768.505 +- 46973.309\n[ 2012.7s] event 40 G 16-29: LENS_NOT_FOUND_DR4 \n[ 2037.8s] DataLink retry 1 654826970399770368: Remote end closed connection without response\n[ 2118.7s] event 41 HD 66553: TOO_FEW \n[ 2132.5s] event 42 HD 120065: ID_MISMATCH \n[ 2143.5s] event 43 HD 78663: LENS_NOT_FOUND_DR4 \n[ 2143.5s] OUTCOME UNVALIDATED_0_HEADLINE_DETECTED\n",
+ "paths": {
+  "workdir": "/work (copy of E:\\MV2-Pursuit\\work\\20261203T161810Z-near-misses\\compete\\gaia-lensing-dr4)",
+  "out": "/out -> out/",
+  "data": "/data (docker volume mv2c-data-gaia-lensing-dr4, kept for later jobs)"
+ },
+ "note": ""
+}
